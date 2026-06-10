@@ -2,34 +2,51 @@
 
 Python/Tkinter 桌面安裝器，用來建立 Minecraft Fabric 或 Forge 伺服器。
 
-## 執行
+## 功能
+
+- 抓取 Minecraft release 版本清單。
+- 選擇 Fabric 或 Forge loader 版本。
+- 從資料夾掃描 `.jar` 模組。
+- 自動排除 loader 不符、client-only、Minecraft 版本不符、重複 mod id、metadata 宣告衝突的模組。
+- 下載官方 Fabric 或 Forge installer jar。
+- 使用官方 installer 的 server 模式產生伺服器檔案。
+- 產生 `start_server.bat`、`eula.txt`、`mods`、`mod_report.txt`。
+
+## 執行原始碼
 
 ```powershell
 cd C:\MinGW\minecraft_server_installer
 python minecraft_server_installer.py
 ```
 
-## 目前流程
+## 使用 exe
 
-1. 從 Mojang version manifest 抓 Minecraft release 版本。
-2. Fabric 從 Fabric metadata 抓 loader 版本。
-3. Forge 從 Forge Maven `maven-metadata.xml` 抓版本，避免 files.minecraftforge.net 網頁 403。
-4. 從你選的模組資料夾掃描 `.jar`。
-5. 自動排除 loader 不符、client-only、Minecraft 版本不符、重複 mod id、metadata 宣告衝突的模組。
-6. 下載官方 installer jar。
-7. Fabric 執行：
+已打包版本在：
+
+```text
+dist\MinecraftServerInstaller.exe
+```
+
+## 打包
+
+```powershell
+python -m pip install pyinstaller
+python -m PyInstaller --onefile --windowed --name MinecraftServerInstaller minecraft_server_installer.py
+```
+
+## 安裝流程
+
+Fabric 會執行：
 
 ```powershell
 java -jar fabric-installer-版本.jar server -mcversion MC版本 -loader Loader版本 -downloadMinecraft -dir 輸出資料夾
 ```
 
-8. Forge 執行：
+Forge 會執行：
 
 ```powershell
 java -jar forge-MC版本-Forge版本-installer.jar --installServer
 ```
-
-9. 產生 `start_server.bat`、`eula.txt`、`mods`、`mod_report.txt`。
 
 ## 需求
 
